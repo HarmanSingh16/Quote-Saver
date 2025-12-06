@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quote Saver</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    input { padding: 8px; width: 250px; }
+    button { padding: 8px 12px; margin-left: 5px; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h2>Mini Quote Saver</h2>
+  <input id="quoteInput" placeholder="Enter quote">
+  <button onclick="addQuote()">Add Quote</button>
+  <ul id="quoteList"></ul>
+
+  <script>
+    var quotes = JSON.parse(localStorage.getItem("quotes") || "[]");
+
+    function render() {
+      var list = document.getElementById("quoteList");
+      list.innerHTML = "";
+      for (var i = 0; i < quotes.length; i++) {
+        var li = document.createElement("li");
+        li.textContent = quotes[i] + " ";
+        var btn = document.createElement("button");
+        btn.textContent = "Delete";
+        btn.setAttribute("data-index", i);
+        btn.onclick = function() {
+          var index = this.getAttribute("data-index");
+          deleteQuote(index);
+        };
+        li.appendChild(btn);
+        list.appendChild(li);
+      }
+    }
+
+    function addQuote() {
+      var input = document.getElementById("quoteInput");
+      var text = input.value.trim();
+      if (text === "") return;
+      quotes.push(text);
+      localStorage.setItem("quotes", JSON.stringify(quotes));
+      input.value = "";
+      render();
+    }
+
+    function deleteQuote(i) {
+      quotes.splice(i, 1);
+      localStorage.setItem("quotes", JSON.stringify(quotes));
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
